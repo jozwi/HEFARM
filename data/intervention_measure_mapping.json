@@ -1,0 +1,840 @@
+{
+  "_meta": {
+    "description": "Maps each intervention x channel pair to mitigation measures (D1.3 + HE-FARM) with coefficients. fallback=false means a direct measure match; fallback=true means no match (uses effectiveness.reduction_high or 0).",
+    "version": "0.2.1",
+    "source": "HE-FARM D1.3 transport_rates.json mitigations + 7 HE-FARM technology measures (D2.2, D3.3, D4.8); effectiveness.json for fallbacks",
+    "total_records": 92,
+    "direct_mappings": 55,
+    "fallback_mappings": 37
+  },
+  "mappings": [
+    {
+      "intervention_id": "INT01",
+      "channel_id": "CH01",
+      "mapped_measures": ["Foot bath"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "Boot dip = foot bath"
+    },
+    {
+      "intervention_id": "INT01",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.40,
+      "fallback": true,
+      "rationale": "Boot dips don't match CH03 human transmission measures; uses EFF02 reduction_high"
+    },
+    {
+      "intervention_id": "INT02",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.90,
+      "fallback": true,
+      "rationale": "PPE change is a protocol, not a material treatment; uses EFF04 reduction_high"
+    },
+    {
+      "intervention_id": "INT02",
+      "channel_id": "CH03",
+      "mapped_measures": ["Personal protective equipment (PPE)"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "PPE change protocol = PPE measure"
+    },
+    {
+      "intervention_id": "INT03",
+      "channel_id": "CH09",
+      "mapped_measures": ["COUNTERFOG nano-aerosolisation"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: nano-aerosolisation exceeds traditional air disinfection (D1.3: 0.80); D3.3 trial data: 90% air reduction"
+    },
+    {
+      "intervention_id": "INT03",
+      "channel_id": "CH01",
+      "mapped_measures": ["COUNTERFOG nano-aerosolisation"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: nano-aerosolisation exceeds traditional chemical disinfection (D1.3: 0.90); D3.3 trial data: 90% surface reduction"
+    },
+    {
+      "intervention_id": "INT03",
+      "channel_id": "CH02",
+      "mapped_measures": ["COUNTERFOG nano-aerosolisation"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "HE-FARM technology: nano-aerosolisation exceeds traditional nebulization (D1.3: 0.80)"
+    },
+    {
+      "intervention_id": "INT04",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "AIAO is a management practice; no direct air control measure; no EFF record for CH09"
+    },
+    {
+      "intervention_id": "INT04",
+      "channel_id": "CH05",
+      "mapped_measures": ["Controlled access schedules"],
+      "coeffs": [0.60],
+      "applied_coefficient": 0.60,
+      "fallback": false,
+      "rationale": "AIAO = temporal batch management = controlled access schedules"
+    },
+    {
+      "intervention_id": "INT04",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.90,
+      "fallback": true,
+      "rationale": "AIAO enables cleaning between batches but is not itself a cleaning measure; uses EFF09 reduction_high"
+    },
+    {
+      "intervention_id": "INT05",
+      "channel_id": "CH05",
+      "mapped_measures": ["Species segregation"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Quarantine = form of species/animal segregation"
+    },
+    {
+      "intervention_id": "INT06",
+      "channel_id": "CH02",
+      "mapped_measures": ["Chemical disinfection"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Vehicle wash and disinfection = chemical disinfection of vehicles"
+    },
+    {
+      "intervention_id": "INT06",
+      "channel_id": "CH01",
+      "mapped_measures": ["Chemical disinfection"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Vehicle cleaning also treats vehicle-carried fomites"
+    },
+    {
+      "intervention_id": "INT07",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.40,
+      "fallback": true,
+      "rationale": "Administrative sign-in protocol; no physical control; uses EFF13 reduction_high"
+    },
+    {
+      "intervention_id": "INT07",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Administrative protocol; no EFF record for INT07-CH01"
+    },
+    {
+      "intervention_id": "INT08",
+      "channel_id": "CH01",
+      "mapped_measures": ["Hot water and detergent/soap"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Hand hygiene reduces fomite transfer via hands"
+    },
+    {
+      "intervention_id": "INT08",
+      "channel_id": "CH03",
+      "mapped_measures": ["Handwashing with water and soap"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Direct match: hand hygiene = handwashing"
+    },
+    {
+      "intervention_id": "INT09",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.50,
+      "fallback": true,
+      "rationale": "Training is administrative/educational, not a physical control; uses EFF15 reduction_high"
+    },
+    {
+      "intervention_id": "INT09",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Training programme; no EFF record for INT09-CH01"
+    },
+    {
+      "intervention_id": "INT09",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Training programme; no EFF record for INT09-CH09"
+    },
+    {
+      "intervention_id": "INT10",
+      "channel_id": "CH09",
+      "mapped_measures": ["High-efficiency air filters (HEPA)"],
+      "coeffs": [0.99],
+      "applied_coefficient": 0.99,
+      "fallback": false,
+      "rationale": "Air filtration upgrade = HEPA filters"
+    },
+    {
+      "intervention_id": "INT11",
+      "channel_id": "CH07",
+      "mapped_measures": ["Chlorination"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Water chlorination/treatment = chlorination"
+    },
+    {
+      "intervention_id": "INT12",
+      "channel_id": "CH08",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.70,
+      "fallback": true,
+      "rationale": "Pest-proofing isn't a feed treatment measure; uses EFF18 reduction_high"
+    },
+    {
+      "intervention_id": "INT12",
+      "channel_id": "CH06",
+      "mapped_measures": ["Fine-mesh"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Pest-proof barriers on feed stores = fine-mesh exclusion"
+    },
+    {
+      "intervention_id": "INT13",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.80,
+      "fallback": true,
+      "rationale": "Composting is biological treatment, not a D1.3 physical/chemical measure; uses EFF20 reduction_high"
+    },
+    {
+      "intervention_id": "INT13",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Composting has indirect air benefit; no EFF record for INT13-CH09"
+    },
+    {
+      "intervention_id": "INT14",
+      "channel_id": "CH06",
+      "mapped_measures": ["Fencing"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Perimeter fencing = fencing"
+    },
+    {
+      "intervention_id": "INT14",
+      "channel_id": "CH04",
+      "mapped_measures": ["Fine-mesh"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Wildlife exclusion mesh also excludes insects"
+    },
+    {
+      "intervention_id": "INT15",
+      "channel_id": "CH05",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.60,
+      "fallback": true,
+      "rationale": "Diagnostic screening tool, not a physical control; uses EFF22 reduction_high"
+    },
+    {
+      "intervention_id": "INT16",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Surveillance programme; no physical control; no EFF record"
+    },
+    {
+      "intervention_id": "INT16",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Surveillance programme; no physical control; no EFF record"
+    },
+    {
+      "intervention_id": "INT16",
+      "channel_id": "CH07",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Surveillance programme; no physical control; no EFF record"
+    },
+    {
+      "intervention_id": "INT16",
+      "channel_id": "CH08",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Surveillance programme; no physical control; no EFF record"
+    },
+    {
+      "intervention_id": "INT17",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Response playbook; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT17",
+      "channel_id": "CH05",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Response playbook; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT17",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Response playbook; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT17",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Response playbook; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT17",
+      "channel_id": "CH02",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Response playbook; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT18",
+      "channel_id": "CH05",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.40,
+      "fallback": true,
+      "rationale": "Contractual/administrative requirements; uses EFF29 reduction_high"
+    },
+    {
+      "intervention_id": "INT18",
+      "channel_id": "CH07",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Contractual requirements; no EFF record for INT18-CH07"
+    },
+    {
+      "intervention_id": "INT18",
+      "channel_id": "CH08",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Contractual requirements; no EFF record for INT18-CH08"
+    },
+    {
+      "intervention_id": "INT18",
+      "channel_id": "CH02",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Contractual requirements; no EFF record for INT18-CH02"
+    },
+    {
+      "intervention_id": "INT19",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Digital record system; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT20",
+      "channel_id": "CH03",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.65,
+      "fallback": true,
+      "rationale": "Organisational zoning measure; uses EFF23 reduction_high"
+    },
+    {
+      "intervention_id": "INT20",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.60,
+      "fallback": true,
+      "rationale": "Organisational zoning measure; uses EFF24 reduction_high"
+    },
+    {
+      "intervention_id": "INT20",
+      "channel_id": "CH05",
+      "mapped_measures": ["Species segregation"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Traffic-light zoning separates animal groups = species segregation"
+    },
+    {
+      "intervention_id": "INT22",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Equipment dedication is an organisational policy; no D1.3 measure; no EFF record"
+    },
+    {
+      "intervention_id": "INT23",
+      "channel_id": "CH01",
+      "mapped_measures": ["Chemical disinfection"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Low-toxicity biocide = chemical disinfection"
+    },
+    {
+      "intervention_id": "INT23",
+      "channel_id": "CH09",
+      "mapped_measures": ["Air disinfection technologies"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Biocide fogging for air = air disinfection technology"
+    },
+    {
+      "intervention_id": "INT24",
+      "channel_id": "CH05",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "SOP/procedural; no D1.3 measure; no EFF record"
+    },
+    {
+      "intervention_id": "INT24",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "SOP/procedural; no D1.3 measure; no EFF record"
+    },
+    {
+      "intervention_id": "INT25",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Disposal protocol; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT25",
+      "channel_id": "CH06",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Disposal protocol; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT25",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Disposal protocol; administrative; no EFF record"
+    },
+    {
+      "intervention_id": "INT26",
+      "channel_id": "CH02",
+      "mapped_measures": ["COUNTERFOG vehicle decontamination"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "HE-FARM technology: 12-nozzle arch, 10-12 min complete vehicle treatment; exceeds traditional nebulization (D1.3: 0.80)"
+    },
+    {
+      "intervention_id": "INT26",
+      "channel_id": "CH01",
+      "mapped_measures": ["COUNTERFOG vehicle decontamination"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: vehicle surface decontamination exceeds chemical disinfection (D1.3: 0.90)"
+    },
+    {
+      "intervention_id": "INT26",
+      "channel_id": "CH09",
+      "mapped_measures": ["COUNTERFOG vehicle decontamination"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: aerosolised decontamination exceeds traditional air disinfection (D1.3: 0.80)"
+    },
+    {
+      "intervention_id": "INT27",
+      "channel_id": "CH06",
+      "mapped_measures": ["Fencing"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Rodent/pest exclusion via physical barriers = fencing"
+    },
+    {
+      "intervention_id": "INT27",
+      "channel_id": "CH04",
+      "mapped_measures": ["Traps"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Pest control trapping = traps"
+    },
+    {
+      "intervention_id": "INT28",
+      "channel_id": "CH05",
+      "mapped_measures": ["Species segregation"],
+      "coeffs": [0.80],
+      "applied_coefficient": 0.80,
+      "fallback": false,
+      "rationale": "Sick pen / hospital area = animal segregation"
+    },
+    {
+      "intervention_id": "INT28",
+      "channel_id": "CH09",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Indirect air benefit from isolation; no EFF record for INT28-CH09"
+    },
+    {
+      "intervention_id": "INT28",
+      "channel_id": "CH01",
+      "mapped_measures": [],
+      "coeffs": [],
+      "applied_coefficient": 0.0,
+      "fallback": true,
+      "rationale": "Indirect fomite benefit from separate equipment; no EFF record for INT28-CH01"
+    },
+    {
+      "intervention_id": "INT29",
+      "channel_id": "CH02",
+      "mapped_measures": ["Chemical disinfection"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Loading/dispatch area cleaning and disinfection = chemical disinfection of vehicles"
+    },
+    {
+      "intervention_id": "INT29",
+      "channel_id": "CH01",
+      "mapped_measures": ["Chemical disinfection"],
+      "coeffs": [0.90],
+      "applied_coefficient": 0.90,
+      "fallback": false,
+      "rationale": "Loading area surface cleaning = chemical disinfection of fomites"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH01",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH02",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH03",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH04",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH05",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH06",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH07",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH08",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT30",
+      "channel_id": "CH09",
+      "mapped_measures": ["HE-FARM biosecurity scoring app"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM technology: improved decision-making leads to better biosecurity practices; conservative estimate"
+    },
+    {
+      "intervention_id": "INT31",
+      "channel_id": "CH03",
+      "mapped_measures": ["Biosecure disinfection hall"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: 6-nozzle cabin, 45-sec full-body nebulisation; exceeds PPE (D1.3: 0.90)"
+    },
+    {
+      "intervention_id": "INT31",
+      "channel_id": "CH09",
+      "mapped_measures": ["Biosecure disinfection hall"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: aerosolised disinfection in cabin; exceeds air disinfection tech (D1.3: 0.80)"
+    },
+    {
+      "intervention_id": "INT31",
+      "channel_id": "CH01",
+      "mapped_measures": ["Biosecure disinfection hall"],
+      "coeffs": [0.95],
+      "applied_coefficient": 0.95,
+      "fallback": false,
+      "rationale": "HE-FARM technology: decontaminates clothing/surfaces; exceeds chemical disinfection (D1.3: 0.90)"
+    },
+    {
+      "intervention_id": "INT32",
+      "channel_id": "CH09",
+      "mapped_measures": ["BIAFTS bioaerosol sampler"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid air quality detection enables faster response; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH03",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH05",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH06",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH07",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH08",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT33",
+      "channel_id": "CH09",
+      "mapped_measures": ["Multiplex serology (MuSe) panel"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: multi-pathogen antibody screening enables early detection; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH01",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH02",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH03",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH04",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH05",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH06",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH07",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH08",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    },
+    {
+      "intervention_id": "INT34",
+      "channel_id": "CH09",
+      "mapped_measures": ["Portable ORP test equipment"],
+      "coeffs": [0.10],
+      "applied_coefficient": 0.10,
+      "fallback": false,
+      "rationale": "HE-FARM diagnostic technology: rapid contamination verification; conservative estimate"
+    }
+  ]
+}

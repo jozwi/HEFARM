@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "description": "9 biosecurity transmission channels per D1.3 canonical model. Each channel represents a distinct pathway for microorganism transport into or within a farm facility.",
+    "version": "0.2.0",
+    "source": "HE-FARM D1.3 — Software Tool for Assessment of Biosecurity in F2F (Universidad de Alcalá / Counterfog, Nov 2023)"
+  },
+  "channels": [
+    {
+      "id": "CH01",
+      "name": "Materials & Fomites",
+      "short": "Materials",
+      "description": "Pathogen transport via contaminated materials, surfaces, equipment, tools, bedding, and other fomites entering or circulating within the farm.",
+      "icon": "🧤"
+    },
+    {
+      "id": "CH02",
+      "name": "Vehicles (Materials)",
+      "short": "Vehicles",
+      "description": "Pathogen introduction via transport vehicles including trucks, trailers, loading equipment, tyres, and associated fabrics/surfaces.",
+      "icon": "🚛"
+    },
+    {
+      "id": "CH03",
+      "name": "Human Transmission (Staff & Visitors)",
+      "short": "Humans",
+      "description": "Pathogen carriage by farm workers, veterinarians, inspectors, contractors, and visitors via skin, hair, clothing, and personal items.",
+      "icon": "👷"
+    },
+    {
+      "id": "CH04",
+      "name": "Insects & Arachnids",
+      "short": "Insects",
+      "description": "Pathogen transmission by flies, fleas, mosquitoes, cockroaches, lice, mites, and ticks acting as mechanical or biological vectors.",
+      "icon": "🪲"
+    },
+    {
+      "id": "CH05",
+      "name": "Other Farm Animals",
+      "short": "Farm animals",
+      "description": "Pathogen spread through contact with other animal species on the farm (dogs, cats, domestic birds, exotic pets) and incoming replacement stock.",
+      "icon": "🐄"
+    },
+    {
+      "id": "CH06",
+      "name": "Wild Animals",
+      "short": "Wildlife",
+      "description": "Pathogen introduction by wild animals including rodents, wild birds, boars, cervids, foxes, raccoons, and bats entering the farm perimeter.",
+      "icon": "🐀"
+    },
+    {
+      "id": "CH07",
+      "name": "Water Supply",
+      "short": "Water",
+      "description": "Pathogen contamination through the farm water supply system including drinking water, cleaning water, and other water sources.",
+      "icon": "💧"
+    },
+    {
+      "id": "CH08",
+      "name": "Feed Supply",
+      "short": "Feed",
+      "description": "Pathogen contamination via feed ingredients, stored feed (pasture, hay, grain, pellets), and feed delivery/storage systems.",
+      "icon": "🌾"
+    },
+    {
+      "id": "CH09",
+      "name": "Air Transmission",
+      "short": "Air",
+      "description": "Pathogen spread via aerosols, dust, droplet nuclei, and airborne particles through ventilation, doors, windows, cracks, and outdoor air movement.",
+      "icon": "💨"
+    }
+  ]
+}

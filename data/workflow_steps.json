@@ -1,0 +1,153 @@
+{
+  "_meta": {
+    "description": "Master list of workflow steps (horizontal process steps). Each step represents a discrete farm operation or process point where biosecurity risk can be assessed.",
+    "version": "0.1.0",
+    "source": "HE-FARM D1.3; adapted from F2F biosecurity assessment framework"
+  },
+  "steps": [
+    {
+      "id": "WS01",
+      "name": "Animal arrival & intake",
+      "description": "Reception, unloading, and initial handling of incoming animals (purchased stock, replacement animals, returning animals).",
+      "category": "animal_flow",
+      "default_likelihood": 4,
+      "default_exposure": 4,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS02",
+      "name": "Quarantine & isolation",
+      "description": "Separation and observation period for newly arrived or sick animals before integration with the main herd/flock.",
+      "category": "animal_flow",
+      "default_likelihood": 3,
+      "default_exposure": 3,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS03",
+      "name": "Housing & penning management",
+      "description": "Daily management of animal housing: stocking density, pen/barn allocation, ventilation, bedding, and environmental conditions.",
+      "category": "environment",
+      "default_likelihood": 3,
+      "default_exposure": 5,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS04",
+      "name": "Breeding & reproduction",
+      "description": "Mating, artificial insemination, farrowing/calving, and associated handling of reproductive animals and genetics.",
+      "category": "animal_flow",
+      "default_likelihood": 2,
+      "default_exposure": 3,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS05",
+      "name": "Feeding & watering",
+      "description": "Feed delivery, storage, mixing, distribution, and water supply management.",
+      "category": "logistics",
+      "default_likelihood": 3,
+      "default_exposure": 5,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS06",
+      "name": "Routine health management",
+      "description": "Veterinary treatments, vaccinations, health monitoring, sample collection, and animal handling for health procedures.",
+      "category": "animal_flow",
+      "default_likelihood": 3,
+      "default_exposure": 3,
+      "default_control_maturity": 4
+    },
+    {
+      "id": "WS07",
+      "name": "Cleaning & disinfection",
+      "description": "Routine and deep-cleaning of housing, equipment, corridors, and loading areas; disinfectant application protocols.",
+      "category": "cleaning",
+      "default_likelihood": 3,
+      "default_exposure": 4,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS08",
+      "name": "Equipment & tool management",
+      "description": "Use, sharing, cleaning, and storage of farm equipment, veterinary instruments, and tools.",
+      "category": "cleaning",
+      "default_likelihood": 3,
+      "default_exposure": 3,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS09",
+      "name": "Personnel movement & hygiene",
+      "description": "Worker entry/exit protocols, PPE use, hand hygiene, changing areas, and movement between zones.",
+      "category": "people",
+      "default_likelihood": 4,
+      "default_exposure": 4,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS10",
+      "name": "Visitor & contractor access",
+      "description": "Management of external visitors, veterinarians, inspectors, maintenance contractors, and delivery personnel.",
+      "category": "people",
+      "default_likelihood": 3,
+      "default_exposure": 3,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS11",
+      "name": "Waste & manure handling",
+      "description": "Collection, storage, treatment, and removal of manure, dead animals, and other farm waste.",
+      "category": "environment",
+      "default_likelihood": 3,
+      "default_exposure": 4,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS12",
+      "name": "Carcass & by-product disposal",
+      "description": "Handling and disposal of dead animals, placentas, and other biological waste materials.",
+      "category": "environment",
+      "default_likelihood": 2,
+      "default_exposure": 3,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS13",
+      "name": "Transport (on-farm & off-farm)",
+      "description": "Vehicle movements on and off the farm: animal transport, feed delivery, product collection, and general logistics.",
+      "category": "logistics",
+      "default_likelihood": 4,
+      "default_exposure": 3,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS14",
+      "name": "Product collection & dispatch",
+      "description": "Collection of milk, eggs, or animals for market; loading, holding, and handover to external logistics.",
+      "category": "logistics",
+      "default_likelihood": 3,
+      "default_exposure": 3,
+      "default_control_maturity": 3
+    },
+    {
+      "id": "WS15",
+      "name": "Environmental monitoring & surveillance",
+      "description": "Pest control, environmental sampling, sentinel monitoring, and surveillance activities for early detection.",
+      "category": "surveillance",
+      "default_likelihood": 2,
+      "default_exposure": 2,
+      "default_control_maturity": 2
+    },
+    {
+      "id": "WS16",
+      "name": "Record-keeping & documentation",
+      "description": "Maintenance of biosecurity logs, movement records, treatment records, and compliance documentation.",
+      "category": "surveillance",
+      "default_likelihood": 1,
+      "default_exposure": 1,
+      "default_control_maturity": 2
+    }
+  ]
+}

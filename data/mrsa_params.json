@@ -1,0 +1,141 @@
+{
+  "_meta": {
+    "description": "MRSA demonstrator parameters for the advisor-mode economics module (CUA/CBA). Derived from HE-FARM WP3 D3.3 DALY workbook. MRSA is used as a demonstrator pathogen; the framework is pathogen-agnostic.",
+    "version": "0.1.0",
+    "source": "HE-FARM D3.3 (HE-FARM_3_10_DALY_20260225.xlsx); Cassini et al. 2018; ECDC surveillance data"
+  },
+  "pathogen": "MRSA",
+  "pathogen_note": "Methicillin-resistant Staphylococcus aureus — used as a demonstrator. The economic framework can be adapted to other pathogens by replacing these parameters.",
+
+  "epidemiology": {
+    "daly_per_case": {
+      "eu_average": { "p2_5": 5.47, "median": 5.81, "p97_5": 6.14 },
+      "hungary":    { "p2_5": 5.29, "median": 5.53, "p97_5": 5.77 },
+      "spain":      { "p2_5": 4.98, "median": 5.27, "p97_5": 5.57 }
+    },
+    "daly_per_100k": {
+      "eu_average": { "p2_5": 29.79, "median": 32.64, "p97_5": 35.57 },
+      "hungary":    { "p2_5": 25.43, "median": 27.38, "p97_5": 29.34 },
+      "spain":      { "p2_5": 19.95, "median": 21.72, "p97_5": 23.41 }
+    },
+    "source": "Cassini et al., 2018, doi:10.1016/S1473-3099(18)30605-4"
+  },
+
+  "cost_of_illness": {
+    "description": "Average cost per MRSA patient, weighted by GDP per capita PPP",
+    "base_value_japan_2021": 24733,
+    "cpi_adjustment_2021_2025": 0.195,
+    "adjusted_base": 25004,
+    "eu_average": 30564,
+    "hungary": 28516,
+    "spain": 31764,
+    "currency": "EUR",
+    "source": "Japanese MRSA cost data (2021), PPP-adjusted for EU; HE-FARM D3.3"
+  },
+
+  "intervention_device": {
+    "name": "COUNTERFOG",
+    "comparator": "Normal disinfection routine",
+    "investment_cost_per_device": 8705,
+    "operational_cost_per_year": 328.5,
+    "maintenance_cost_per_year": 150,
+    "runtime_per_operation_min": 30,
+    "annual_runs": 365,
+    "comparator_operational_cost_per_year": 657,
+    "comparator_investment_cost": 0,
+    "discount_rate": 0.03,
+    "time_horizon_years": 5,
+    "currency": "EUR"
+  },
+
+  "farm_scenarios": {
+    "small":  { "devices": 1, "workers": 5 },
+    "medium": { "devices": 2, "workers": 10 },
+    "large":  { "devices": 5, "workers": 50 }
+  },
+
+  "discounted_costs_5yr": {
+    "intervention": {
+      "small":  10962,
+      "medium": 21924,
+      "large":  54811
+    },
+    "comparator": {
+      "small":  3099,
+      "medium": 6198,
+      "large":  15496
+    },
+    "incremental": {
+      "small":  7863,
+      "medium": 15726,
+      "large":  39315
+    }
+  },
+
+  "dose_response": {
+    "model": "Exponential",
+    "id50": 100000,
+    "k": 6.93e-06,
+    "note": "Conservative estimate based on surrogate microbes; beta-Poisson alternative available"
+  },
+
+  "efficacy": {
+    "surface_reduction": 0.10,
+    "air_reduction": 0.10,
+    "source": "HE-FARM WP3 COUNTERFOG validation trials (Dataset 3)"
+  },
+
+  "annual_infection_risk": {
+    "combined_control_low":       0.0974,
+    "combined_intervention_low":  0.0102,
+    "risk_ratio_low":             0.1047,
+    "combined_control_high":      0.8712,
+    "combined_intervention_high": 0.1853,
+    "risk_ratio_high":            0.2127
+  },
+
+  "cba_results_eu_5yr_discounted": {
+    "low_risk": {
+      "small":  { "incremental_benefit": 50599, "incremental_cost": 7863, "net_benefit": 42736, "bcr": 6.44 },
+      "medium": { "incremental_benefit": 101197, "incremental_cost": 15726, "net_benefit": 85471, "bcr": 6.44 },
+      "large":  { "incremental_benefit": 505986, "incremental_cost": 39315, "net_benefit": 466671, "bcr": 12.87 }
+    },
+    "high_risk": {
+      "small":  { "incremental_benefit": 51742, "incremental_cost": 7863, "net_benefit": 43879, "bcr": 6.58 },
+      "medium": { "incremental_benefit": 103485, "incremental_cost": 15726, "net_benefit": 87759, "bcr": 6.58 },
+      "large":  { "incremental_benefit": 517423, "incremental_cost": 39315, "net_benefit": 478108, "bcr": 13.16 }
+    }
+  },
+
+  "cua_results_eu_5yr_discounted": {
+    "low_risk": {
+      "small":  { "incremental_daly": 2.53, "incremental_cost": 7863, "icer": 3104 },
+      "medium": { "incremental_daly": 5.07, "incremental_cost": 15726, "icer": 3104 },
+      "large":  { "incremental_daly": 25.33, "incremental_cost": 39315, "icer": 1552 }
+    },
+    "high_risk": {
+      "small":  { "incremental_daly": 19.92, "incremental_cost": 7863, "icer": 395 },
+      "medium": { "incremental_daly": 39.85, "incremental_cost": 15726, "icer": 395 },
+      "large":  { "incremental_daly": 199.25, "incremental_cost": 39315, "icer": 197 }
+    }
+  },
+
+  "cost_effectiveness_thresholds": {
+    "who_choice_gdp_based": {
+      "eu_average":  { "lower": 63610, "upper": 190831, "gdp_per_capita_ppp": 52039 },
+      "hungary":     { "lower": 48553, "upper": 145658, "gdp_per_capita_ppp": 48553 },
+      "spain":       { "lower": 57965, "upper": 173896, "gdp_per_capita_ppp": 57965 }
+    },
+    "note": "ICER values well below these thresholds indicate cost-effective interventions. WHO-CHOICE uses 1-3x GDP per capita as thresholds."
+  },
+
+  "limitations": [
+    "MRSA is a demonstrator pathogen; results are not directly transferable to other organisms without parameter adjustment.",
+    "Dose-response model uses conservative ID50 estimates from surrogate microbes.",
+    "Cost-of-illness estimates are PPP-adjusted from Japanese data; local cost structures may differ.",
+    "DALY estimates are from EU-wide surveillance (Cassini et al., 2018) and may not reflect farm-specific populations.",
+    "The model assumes constant annual risk and does not account for temporal dynamics or herd immunity.",
+    "Benefits exclude indirect economic impacts (production losses, trade restrictions, reputation damage).",
+    "Discount rate of 3% is standard but may be varied in sensitivity analysis."
+  ]
+}

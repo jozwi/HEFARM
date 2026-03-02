@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "description": "Rule-based workflow templates: farm profile → default workflow step list. Each template maps a farm type + species to a set of default workflow step IDs.",
+    "version": "0.1.0",
+    "source": "HE-FARM D1.3 biosecurity assessment; expert-derived defaults"
+  },
+  "templates": [
+    {
+      "id": "TPL_PIG_FARROW",
+      "farm_type": "pig",
+      "production_system": "farrow-to-finish",
+      "label": "Pig — Farrow-to-Finish",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS04", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS11", "WS12",
+        "WS13", "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_PIG_FINISH",
+      "farm_type": "pig",
+      "production_system": "finishing",
+      "label": "Pig — Finishing Unit",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS13",
+        "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_POULTRY_BROILER",
+      "farm_type": "poultry",
+      "production_system": "broiler",
+      "label": "Poultry — Broiler",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS11",
+        "WS13", "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_POULTRY_LAYER",
+      "farm_type": "poultry",
+      "production_system": "layer",
+      "label": "Poultry — Layer / Egg Production",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS11",
+        "WS13", "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_CATTLE_DAIRY",
+      "farm_type": "cattle",
+      "production_system": "dairy",
+      "label": "Cattle — Dairy",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS04", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS11", "WS12",
+        "WS13", "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_CATTLE_BEEF",
+      "farm_type": "cattle",
+      "production_system": "beef",
+      "label": "Cattle — Beef Finishing",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS13",
+        "WS14", "WS15", "WS16"
+      ]
+    },
+    {
+      "id": "TPL_GENERIC",
+      "farm_type": "other",
+      "production_system": "generic",
+      "label": "Generic Livestock Farm",
+      "default_steps": [
+        "WS01", "WS02", "WS03", "WS05", "WS06",
+        "WS07", "WS08", "WS09", "WS10", "WS13",
+        "WS14", "WS15", "WS16"
+      ]
+    }
+  ]
+}

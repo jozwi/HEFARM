@@ -1,0 +1,369 @@
+{
+  "_meta": {
+    "description": "Effectiveness library: predicted reduction ranges for interventions by D1.3 channel. Derived from HE-FARM WP3 Dataset 3 (validation test results) and literature. Values represent proportional reduction in pathogen load or risk (0.0 = no effect, 1.0 = complete elimination). Channel IDs follow D1.3 canonical model.",
+    "version": "0.2.0",
+    "source": "HE-FARM Dataset 3 (WP3 validation); supplemented by literature estimates; D1.3 mitigation coefficients inform reduction_high"
+  },
+  "records": [
+    {
+      "id": "EFF01",
+      "intervention_id": "INT01",
+      "channel_id": "CH01",
+      "reduction_low": 0.15,
+      "reduction_base": 0.30,
+      "reduction_high": 0.95,
+      "evidence_strength": "moderate",
+      "source": "HE-FARM WP3 field trials; Dee et al. (2004); D1.3 foot bath mitigation coefficient (0.95)"
+    },
+    {
+      "id": "EFF02",
+      "intervention_id": "INT01",
+      "channel_id": "CH03",
+      "reduction_low": 0.10,
+      "reduction_base": 0.25,
+      "reduction_high": 0.40,
+      "evidence_strength": "moderate",
+      "source": "Biosecurity compliance studies in swine operations (Ribbens et al., 2008)"
+    },
+    {
+      "id": "EFF03",
+      "intervention_id": "INT02",
+      "channel_id": "CH03",
+      "reduction_low": 0.20,
+      "reduction_base": 0.40,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "PPE compliance and cross-contamination studies (Racicot et al., 2012); D1.3 PPE mitigation coefficient (0.90)"
+    },
+    {
+      "id": "EFF04",
+      "intervention_id": "INT02",
+      "channel_id": "CH01",
+      "reduction_low": 0.25,
+      "reduction_base": 0.45,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Fomite reduction through PPE change protocols (Amass et al., 2003); D1.3 chemical disinfection coefficient (0.90)"
+    },
+    {
+      "id": "EFF05",
+      "intervention_id": "INT03",
+      "channel_id": "CH09",
+      "reduction_low": 0.60,
+      "reduction_base": 0.90,
+      "reduction_high": 0.99,
+      "evidence_strength": "high",
+      "source": "HE-FARM WP3 COUNTERFOG validation: 1-log air reduction demonstrated (Dataset 3); D1.3 air disinfection coefficient"
+    },
+    {
+      "id": "EFF06",
+      "intervention_id": "INT03",
+      "channel_id": "CH01",
+      "reduction_low": 0.70,
+      "reduction_base": 0.90,
+      "reduction_high": 0.99,
+      "evidence_strength": "high",
+      "source": "HE-FARM WP3 COUNTERFOG validation: 1-log surface reduction demonstrated (Dataset 3); D1.3 chemical disinfection coefficient"
+    },
+    {
+      "id": "EFF07",
+      "intervention_id": "INT03",
+      "channel_id": "CH02",
+      "reduction_low": 0.50,
+      "reduction_base": 0.80,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "HE-FARM WP3 COUNTERFOG transport vehicle trials (Dataset 3); D1.3 vehicle chemical disinfection (0.90)"
+    },
+    {
+      "id": "EFF08",
+      "intervention_id": "INT04",
+      "channel_id": "CH05",
+      "reduction_low": 0.30,
+      "reduction_base": 0.50,
+      "reduction_high": 0.80,
+      "evidence_strength": "high",
+      "source": "AIAO system efficacy review (Madec et al., 1998); D1.3 species segregation coefficient (0.80)"
+    },
+    {
+      "id": "EFF09",
+      "intervention_id": "INT04",
+      "channel_id": "CH01",
+      "reduction_low": 0.40,
+      "reduction_base": 0.60,
+      "reduction_high": 0.90,
+      "evidence_strength": "high",
+      "source": "Batch management reduces environmental pathogen cycling (Farzan et al., 2006); D1.3 chemical disinfection coefficient (0.90)"
+    },
+    {
+      "id": "EFF10",
+      "intervention_id": "INT05",
+      "channel_id": "CH05",
+      "reduction_low": 0.38,
+      "reduction_base": 0.60,
+      "reduction_high": 0.80,
+      "evidence_strength": "high",
+      "source": "Quarantine effectiveness for reducing introduction risk (Casal et al., 2007); isolation reduces direct contact transmission (Pritchard et al., 2015); D1.3 species segregation coefficient (0.80)"
+    },
+    {
+      "id": "EFF12",
+      "intervention_id": "INT06",
+      "channel_id": "CH02",
+      "reduction_low": 0.40,
+      "reduction_base": 0.65,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Vehicle C&D efficacy studies (Dee et al., 2005; Weesendorp et al., 2008); D1.3 vehicle chemical disinfection (0.90)"
+    },
+    {
+      "id": "EFF13",
+      "intervention_id": "INT07",
+      "channel_id": "CH03",
+      "reduction_low": 0.10,
+      "reduction_base": 0.25,
+      "reduction_high": 0.40,
+      "evidence_strength": "low",
+      "source": "Visitor protocol compliance and biosecurity breach studies (Nöremark et al., 2010)"
+    },
+    {
+      "id": "EFF14",
+      "intervention_id": "INT08",
+      "channel_id": "CH01",
+      "reduction_low": 0.15,
+      "reduction_base": 0.30,
+      "reduction_high": 0.80,
+      "evidence_strength": "moderate",
+      "source": "Hand hygiene efficacy in agricultural settings (Todd et al., 2010); D1.3 handwashing with soap coefficient (0.80)"
+    },
+    {
+      "id": "EFF15",
+      "intervention_id": "INT09",
+      "channel_id": "CH03",
+      "reduction_low": 0.15,
+      "reduction_base": 0.30,
+      "reduction_high": 0.50,
+      "evidence_strength": "moderate",
+      "source": "Training impact on biosecurity compliance (Racicot et al., 2012; Siekkinen et al., 2012)"
+    },
+    {
+      "id": "EFF16",
+      "intervention_id": "INT10",
+      "channel_id": "CH09",
+      "reduction_low": 0.40,
+      "reduction_base": 0.65,
+      "reduction_high": 0.99,
+      "evidence_strength": "moderate",
+      "source": "Air filtration studies in swine facilities (Dee et al., 2010; Alonso et al., 2013); D1.3 HEPA filter coefficient (0.99)"
+    },
+    {
+      "id": "EFF17",
+      "intervention_id": "INT11",
+      "channel_id": "CH07",
+      "reduction_low": 0.50,
+      "reduction_base": 0.75,
+      "reduction_high": 0.90,
+      "evidence_strength": "high",
+      "source": "Water chlorination efficacy for livestock pathogens (LeJeune et al., 2001); D1.3 chlorination coefficient (0.90)"
+    },
+    {
+      "id": "EFF18",
+      "intervention_id": "INT12",
+      "channel_id": "CH08",
+      "reduction_low": 0.15,
+      "reduction_base": 0.30,
+      "reduction_high": 0.70,
+      "evidence_strength": "moderate",
+      "source": "Feed biosecurity and pest-proofing impact (Jones, 2011); D1.3 chemical treatment of feed coefficient (0.70)"
+    },
+    {
+      "id": "EFF19",
+      "intervention_id": "INT12",
+      "channel_id": "CH06",
+      "reduction_low": 0.20,
+      "reduction_base": 0.35,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Integrated pest management in feed storage (Endtz et al., 2004); D1.3 fencing coefficient for wild animals (0.90)"
+    },
+    {
+      "id": "EFF20",
+      "intervention_id": "INT13",
+      "channel_id": "CH01",
+      "reduction_low": 0.30,
+      "reduction_base": 0.55,
+      "reduction_high": 0.80,
+      "evidence_strength": "moderate",
+      "source": "Composting efficacy for pathogen reduction in manure (Erickson et al., 2014); material contamination reduction"
+    },
+    {
+      "id": "EFF21",
+      "intervention_id": "INT14",
+      "channel_id": "CH06",
+      "reduction_low": 0.30,
+      "reduction_base": 0.50,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Wildlife exclusion and disease risk reduction (Gortazar et al., 2007); D1.3 fencing coefficient for wild animals (0.90)"
+    },
+    {
+      "id": "EFF22",
+      "intervention_id": "INT15",
+      "channel_id": "CH05",
+      "reduction_low": 0.20,
+      "reduction_base": 0.40,
+      "reduction_high": 0.60,
+      "evidence_strength": "moderate",
+      "source": "Early detection impact on disease spread (Velkers et al., 2017)"
+    },
+    {
+      "id": "EFF23",
+      "intervention_id": "INT20",
+      "channel_id": "CH03",
+      "reduction_low": 0.25,
+      "reduction_base": 0.45,
+      "reduction_high": 0.65,
+      "evidence_strength": "moderate",
+      "source": "Zone-based biosecurity system effectiveness (Laanen et al., 2013)"
+    },
+    {
+      "id": "EFF24",
+      "intervention_id": "INT20",
+      "channel_id": "CH01",
+      "reduction_low": 0.20,
+      "reduction_base": 0.40,
+      "reduction_high": 0.60,
+      "evidence_strength": "moderate",
+      "source": "Traffic-light zoning reduces cross-contamination (Bottoms et al., 2013)"
+    },
+    {
+      "id": "EFF26",
+      "intervention_id": "INT26",
+      "channel_id": "CH02",
+      "reduction_low": 0.55,
+      "reduction_base": 0.80,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "HE-FARM COUNTERFOG vehicle decontamination station trials (Del Álamo et al., 2022; Pérez-Díaz et al., 2023); D1.3 vehicle chemical disinfection (0.90)"
+    },
+    {
+      "id": "EFF27",
+      "intervention_id": "INT27",
+      "channel_id": "CH06",
+      "reduction_low": 0.25,
+      "reduction_base": 0.45,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Integrated pest management programmes on farms (Meerburg et al., 2009); D1.3 fencing + monitoring coefficient for wild animals (0.90)"
+    },
+    {
+      "id": "EFF28",
+      "intervention_id": "INT28",
+      "channel_id": "CH05",
+      "reduction_low": 0.30,
+      "reduction_base": 0.50,
+      "reduction_high": 0.80,
+      "evidence_strength": "moderate",
+      "source": "Isolation pen efficacy for reducing within-herd transmission (Ribbens et al., 2008); D1.3 species segregation coefficient (0.80)"
+    },
+    {
+      "id": "EFF29",
+      "intervention_id": "INT18",
+      "channel_id": "CH05",
+      "reduction_low": 0.10,
+      "reduction_base": 0.25,
+      "reduction_high": 0.40,
+      "evidence_strength": "low",
+      "source": "Supplier biosecurity requirements impact (Nöremark et al., 2010)"
+    },
+    {
+      "id": "EFF30",
+      "intervention_id": "INT29",
+      "channel_id": "CH02",
+      "reduction_low": 0.20,
+      "reduction_base": 0.40,
+      "reduction_high": 0.60,
+      "evidence_strength": "moderate",
+      "source": "Dispatch area hygiene and transport biosecurity (Mannion et al., 2007)"
+    },
+    {
+      "id": "EFF31",
+      "intervention_id": "INT31",
+      "channel_id": "CH03",
+      "reduction_low": 0.50,
+      "reduction_base": 0.75,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "HE-FARM Biosecure Hall trials; Counterfog® surface disinfection efficacy (Del Álamo et al., 2022; Pérez-Díaz et al., 2021); D1.3 PPE coefficient (0.90)"
+    },
+    {
+      "id": "EFF32",
+      "intervention_id": "INT31",
+      "channel_id": "CH09",
+      "reduction_low": 0.30,
+      "reduction_base": 0.55,
+      "reduction_high": 0.80,
+      "evidence_strength": "moderate",
+      "source": "HE-FARM Biosecure Hall: Counterfog® nanometric fog air capture applied to personnel entry points (D2.2); D1.3 air disinfection coefficient (0.80)"
+    },
+    {
+      "id": "EFF33",
+      "intervention_id": "INT32",
+      "channel_id": "CH09",
+      "reduction_low": 0.10,
+      "reduction_base": 0.25,
+      "reduction_high": 0.45,
+      "evidence_strength": "moderate",
+      "source": "BIAFTS rapid air sampling: early pathogen detection enables faster response (Del Álamo et al., 2022; Pérez-Díaz et al., 2024)"
+    },
+    {
+      "id": "EFF34",
+      "intervention_id": "INT33",
+      "channel_id": "CH05",
+      "reduction_low": 0.10,
+      "reduction_base": 0.30,
+      "reduction_high": 0.50,
+      "evidence_strength": "low",
+      "source": "Multiplex serology (MuSe): herd-level multiplex serodiagnostics enable targeted quarantine decisions (HE-FARM research-stage technology)"
+    },
+    {
+      "id": "EFF35",
+      "intervention_id": "INT34",
+      "channel_id": "CH01",
+      "reduction_low": 0.10,
+      "reduction_base": 0.20,
+      "reduction_high": 0.35,
+      "evidence_strength": "moderate",
+      "source": "ORP-based rapid testing: faster hygiene verification enables corrective action (Reichart et al., 2007; Erdősi et al., 2014)"
+    },
+    {
+      "id": "EFF36",
+      "intervention_id": "INT34",
+      "channel_id": "CH07",
+      "reduction_low": 0.10,
+      "reduction_base": 0.20,
+      "reduction_high": 0.35,
+      "evidence_strength": "moderate",
+      "source": "ORP rapid method for water and beverage microbial quality control (Szakmár et al., 2005; Reichart et al., 2007)"
+    },
+    {
+      "id": "EFF37",
+      "intervention_id": "INT27",
+      "channel_id": "CH04",
+      "reduction_low": 0.20,
+      "reduction_base": 0.40,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Integrated pest management for insect control (Meerburg et al., 2009); D1.3 insecticides + traps coefficient (0.90)"
+    },
+    {
+      "id": "EFF38",
+      "intervention_id": "INT14",
+      "channel_id": "CH04",
+      "reduction_low": 0.15,
+      "reduction_base": 0.35,
+      "reduction_high": 0.90,
+      "evidence_strength": "moderate",
+      "source": "Fine-mesh netting for insect exclusion (Gortazar et al., 2007); D1.3 fine-mesh coefficient for insects (0.90)"
+    }
+  ]
+}
