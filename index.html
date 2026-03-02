@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HE-FARM D4.8 — Biosecurity Intervention Wizard</title>
+  <link rel="stylesheet" href="styles.css?v=20260301">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <h1>HE-FARM <span class="subtitle">Biosecurity Intervention Wizard</span></h1>
+      <p class="tagline">D4.8 — Guidelines &amp; training materials for interventions supporting disease prevention</p>
+    </div>
+    <nav class="step-nav" id="stepNav">
+      <button class="step-tab active" data-screen="1"><span class="step-num">1</span> Farm Profile</button>
+      <button class="step-tab" data-screen="2" disabled><span class="step-num">2</span> Workflow &amp; Risk</button>
+      <button class="step-tab" data-screen="3" disabled><span class="step-num">3</span> Interventions</button>
+      <button class="step-tab" data-screen="4" disabled><span class="step-num">4</span> Advanced</button>
+    </nav>
+  </header>
+
+  <main id="appMain">
+    <!-- ===== SCREEN 1: Farm Profile ===== -->
+    <section class="screen active" id="screen1">
+      <div class="screen-inner">
+        <h2>Farm Profile</h2>
+        <p class="screen-desc">Provide your farm details to generate a tailored biosecurity workflow. This takes about 60 seconds.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="farmName">Farm name <span class="optional">(optional)</span></label>
+            <input type="text" id="farmName" placeholder="e.g. Demo Farm">
+          </div>
+
+          <div class="form-group">
+            <label for="farmType">Farm type / species *</label>
+            <select id="farmType" required>
+              <option value="">— Select —</option>
+              <option value="pig">Pig</option>
+              <option value="poultry">Poultry</option>
+              <option value="cattle">Cattle</option>
+              <option value="other">Other livestock</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodSystem">Production system *</label>
+            <select id="prodSystem" required>
+              <option value="">— Select farm type first —</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="farmSize">Farm size band *</label>
+            <select id="farmSize" required>
+              <option value="">— Select —</option>
+              <option value="small">Small</option>
+              <option value="medium">Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country / region <span class="optional">(for economics)</span></label>
+            <select id="country">
+              <option value="eu_average">EU Average</option>
+              <option value="hungary">Hungary</option>
+              <option value="spain">Spain</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Key existing practices <span class="optional">(check all that apply)</span></label>
+            <div class="checkbox-grid" id="existingPractices">
+              <label><input type="checkbox" value="boot_dip"> Boot dips at entries</label>
+              <label><input type="checkbox" value="ppe_change"> PPE change protocol</label>
+              <label><input type="checkbox" value="aiao"> All-in/all-out management</label>
+              <label><input type="checkbox" value="quarantine"> Quarantine for incoming stock</label>
+              <label><input type="checkbox" value="vehicle_cd"> Vehicle cleaning &amp; disinfection</label>
+              <label><input type="checkbox" value="visitor_log"> Visitor sign-in system</label>
+              <label><input type="checkbox" value="water_treat"> Water treatment</label>
+              <label><input type="checkbox" value="pest_control"> Pest control programme</label>
+              <label><input type="checkbox" value="env_monitoring"> Environmental monitoring</label>
+              <label><input type="checkbox" value="digital_records"> Digital biosecurity records</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>User mode *</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="userMode" value="operator" checked>
+                <strong>Operator</strong> — Simpler outputs, no economics
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="userMode" value="advisor">
+                <strong>Advisor</strong> — Channel breakdown + optional economics (MRSA demonstrator)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-actions">
+          <button class="btn btn-primary" id="btnToScreen2">Generate Workflow &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: Workflow Adjustment + Risk ===== -->
+    <section class="screen" id="screen2">
+      <div class="screen-inner">
+        <h2>Workflow &amp; Risk Assessment</h2>
+        <p class="screen-desc">Review the assembled workflow steps. Adjust sliders for each step, or add/remove steps. The system computes FMEA-lite prioritisation and channel-based risk in the background.</p>
+
+        <div class="workflow-controls no-print">
+          <button class="btn btn-sm" id="btnAddStep">+ Add Step</button>
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-critical"></span> Critical (top 25%)</span>
+            <span class="legend-item"><span class="dot dot-elevated"></span> Elevated</span>
+            <span class="legend-item"><span class="dot dot-moderate"></span> Moderate</span>
+          </div>
+        </div>
+
+        <div id="workflowContainer" class="workflow-list"></div>
+
+        <!-- Add-step modal -->
+        <div class="modal-overlay" id="addStepModal">
+          <div class="modal">
+            <h3>Add Workflow Step</h3>
+            <p>Select a step to add to your workflow:</p>
+            <select id="addStepSelect"></select>
+            <div class="modal-actions">
+              <button class="btn btn-sm" id="addStepConfirm">Add</button>
+              <button class="btn btn-sm btn-ghost" id="addStepCancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk summary panels -->
+        <div class="risk-summary" id="riskSummary">
+          <div class="risk-panel">
+            <h3>Critical Steps (FMEA-lite)</h3>
+            <p class="risk-panel-desc">Steps with highest risk priority numbers. Formula: Risk = L &times; E &times; (6 &minus; M)</p>
+            <div id="criticalStepsList"></div>
+          </div>
+          <div class="risk-panel" id="channelPreviewPanel">
+            <h3>Dominant Channels</h3>
+            <p class="risk-panel-desc">Transmission channels with highest aggregated risk (workflow &times; channel matrix).</p>
+            <div id="channelPreview"></div>
+          </div>
+        </div>
+
+        <div class="screen-actions">
+          <button class="btn btn-ghost" id="btnBackTo1">&larr; Back</button>
+          <button class="btn btn-primary" id="btnToScreen3">Get Recommendations &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: Intervention Recommendations ===== -->
+    <section class="screen" id="screen3">
+      <div class="screen-inner">
+        <h2>Intervention Recommendations</h2>
+        <p class="screen-desc">Based on your risk profile, here are recommended intervention bundles. Select interventions for your action plan and export a printable report.</p>
+
+        <!-- Bundle tabs -->
+        <div class="bundle-tabs no-print" id="bundleTabs">
+          <button class="bundle-tab active" data-bundle="quick">Quick Wins</button>
+          <button class="bundle-tab" data-bundle="impact">High Impact</button>
+          <button class="bundle-tab" data-bundle="balanced">Balanced Plan</button>
+          <button class="bundle-tab" data-bundle="all">All Ranked</button>
+        </div>
+
+        <div id="interventionList" class="intervention-list"></div>
+
+        <!-- Transport rate impact preview -->
+        <div id="interventionImpact" class="impact-preview" style="display:none;">
+          <h3>Estimated Impact of Selected Interventions</h3>
+          <p class="impact-desc">Based on HE-FARM D1.3 transport rate model. Multiple interventions are combined using the multiplicative residual rule to prevent over-counting.</p>
+          <div id="channelImpactBars"></div>
+          <div id="stepImpactSummary"></div>
+        </div>
+
+        <div class="screen-actions">
+          <button class="btn btn-ghost" id="btnBackTo2">&larr; Back</button>
+          <button class="btn btn-primary" id="btnExport">Export Report (Print/PDF)</button>
+          <button class="btn btn-secondary" id="btnToScreen4" style="display:none;">Advanced View &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: Advanced / Advisor ===== -->
+    <section class="screen" id="screen4">
+      <div class="screen-inner">
+        <h2>Advanced View <span class="badge">Advisor Mode</span></h2>
+        <p class="screen-desc">Channel-based breakdown and optional economic evaluation using MRSA as a demonstrator pathogen.</p>
+
+        <div class="adv-section">
+          <h3>Channel Risk Breakdown</h3>
+          <div id="channelBarChart" class="chart-area"></div>
+          <div id="channelDetailTable"></div>
+        </div>
+
+        <div class="adv-section">
+          <h3>Economic Evaluation (MRSA Demonstrator)</h3>
+          <div class="econ-note">
+            <strong>Note:</strong> MRSA is used as a demonstrator pathogen. The framework is pathogen-agnostic; these results illustrate the methodology, not a specific recommendation. See limitations below.
+          </div>
+
+          <div class="econ-controls no-print">
+            <div class="form-group">
+              <label for="econScenario">Risk scenario</label>
+              <select id="econScenario">
+                <option value="low_risk">Low risk</option>
+                <option value="high_risk">High risk</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="econDiscount">Discount rate (%)</label>
+              <input type="number" id="econDiscount" value="3" min="0" max="15" step="0.5">
+            </div>
+          </div>
+
+          <div id="econResults" class="econ-results"></div>
+
+          <div class="limitations">
+            <h4>Limitations &amp; Caveats</h4>
+            <ul id="econLimitations"></ul>
+          </div>
+        </div>
+
+        <div class="screen-actions">
+          <button class="btn btn-ghost" id="btnBackTo3">&larr; Back</button>
+          <button class="btn btn-primary" id="btnExportAdv">Export Full Report (Print/PDF)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PRINT REPORT ===== -->
+  <section class="print-report" id="printReport">
+    <div class="report-header">
+      <h1>HE-FARM Biosecurity Intervention Report</h1>
+      <p>D4.8 — Guidelines &amp; training materials for interventions supporting disease prevention</p>
+      <p class="report-date" id="reportDate"></p>
+    </div>
+
+    <div class="report-section">
+      <h2>1. Farm Profile</h2>
+      <div id="reportProfile"></div>
+    </div>
+
+    <div class="report-section">
+      <h2>2. Workflow &amp; Critical Steps</h2>
+      <div id="reportWorkflow"></div>
+    </div>
+
+    <div class="report-section">
+      <h2>3. Top Risk Channels</h2>
+      <div id="reportChannels"></div>
+    </div>
+
+    <div class="report-section" id="reportTransportSection" style="display:none;">
+      <h2>4. Transport Rate Impact</h2>
+      <div id="reportTransport"></div>
+    </div>
+
+    <div class="report-section">
+      <h2>5. Selected Interventions</h2>
+      <div id="reportInterventions"></div>
+    </div>
+
+    <div class="report-section" id="reportEconSection" style="display:none;">
+      <h2>6. Economic Evaluation (MRSA Demonstrator)</h2>
+      <div id="reportEcon"></div>
+    </div>
+
+    <div class="report-section">
+      <h2>Monitoring Checklist</h2>
+      <div id="reportMonitoring"></div>
+    </div>
+
+    <div class="report-section">
+      <h2>Evidence Citations</h2>
+      <div id="reportCitations"></div>
+    </div>
+
+    <div class="report-disclaimer">
+      <h3>Disclaimer</h3>
+      <p>This report is generated by the HE-FARM D4.8 Biosecurity Intervention Wizard as a decision-support tool. All risk scores, efficacy estimates, and economic outputs are indicative and based on the input data provided and default parameter sets. They do not constitute veterinary or financial advice.</p>
+      <p>The MRSA economic module is a demonstrator only. Actual cost-effectiveness depends on local conditions, pathogen prevalence, and implementation fidelity. Consult qualified advisors before making investment decisions.</p>
+      <p>Uncertainty ranges (low/base/high) reflect variability in the evidence base. Default values can be overridden with farm-specific data for improved accuracy.</p>
+      <p class="report-footer">Generated by HE-FARM D4.8 Wizard | Project funded by the European Union | &copy; 2024-2026 HE-FARM Consortium</p>
+    </div>
+  </section>
+
+  <script src="app.js?v=20260301"></script>
+</body>
+</html>
